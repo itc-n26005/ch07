@@ -1,132 +1,279 @@
 :root {
-  --main-color: #b91c1c;   /* 首里城の赤 */
-  --bg-color: #fff8f0;
-  --text-color: #222222;
+  --main-color: #243b53;   /* ネイビー */
+  --sub-color: #c5a46d;    /* ゴールド */
+  --bg-color: #f5f2eb;     /* アイボリー */
+  --text-color: #333333;
+  --white-color: #ffffff;
 }
 
 * {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   line-height: 1.8;
   background: var(--bg-color);
   color: var(--text-color);
 }
 
+/* ===== ヘッダー・フッター ===== */
+
 .site-header,
 .site-footer {
   background-color: var(--main-color);
-  color: #ffffff;
+  color: var(--white-color);
   text-align: center;
   padding: 24px 16px;
 }
+
+/* ヘッダーに背景画像を設定 */
+.site-header {
+  background-image:
+    linear-gradient(
+      rgba(10, 25, 41, 0.45),
+      rgba(10, 25, 41, 0.65)
+    ),
+    url("images/cover.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 110px 16px;
+  border-bottom: 5px solid var(--sub-color);
+}
+
 .site-header h1 {
   margin: 0;
-  font-size: clamp(1.5rem, 6vw, 2.2rem); /* 画面が狭いほど小さく */
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 5px #000000;
 }
+
 .site-header p {
-  margin: 4px 0 0;
+  margin: 12px 0 0;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
 }
 
-/* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
-   ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
-.site-header {
-
-}
+/* ===== メインコンテンツ ===== */
 
 .container {
-  max-width: 800px;
-  margin: 32px auto;
-  padding: 0 16px;
+  max-width: 1000px;
+  margin: 45px auto;
+  padding: 0 20px;
 }
 
+section {
+  background: var(--white-color);
+  padding: 28px;
+  margin-bottom: 35px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== 見出し ===== */
+
 h2 {
-  border-left: 6px solid var(--main-color);
-  padding-left: 10px;
+  color: var(--main-color);
+  border-left: 6px solid var(--sub-color);
+  padding-left: 14px;
+  margin-top: 0;
+  margin-bottom: 22px;
+  font-size: 1.5rem;
+}
+
+h3 {
+  color: var(--main-color);
+}
+
+/* ===== リンク ===== */
+
+a {
+  color: #41658a;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--sub-color);
+  text-decoration: underline;
+}
+
+/* ===== お城の魅力 ===== */
+
+.attractions {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(200px, 1fr)
+  );
+  gap: 20px;
+}
+
+.attractions div {
+  background: var(--bg-color);
+  padding: 20px;
+  border-radius: 8px;
+  border-bottom: 4px solid var(--sub-color);
+  transition: transform 0.3s;
+}
+
+.attractions div:hover {
+  transform: translateY(-5px);
+}
+
+.attractions h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #d8c9aa;
+  padding-bottom: 8px;
 }
 
 /* ===== 場所の表 ===== */
+
 .info {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 16px;
 }
+
 .info th,
 .info td {
-  border-bottom: 1px solid #e5d5c5;
-  padding: 8px;
+  border-bottom: 1px solid #ded8cc;
+  padding: 12px;
   text-align: left;
   vertical-align: top;
 }
+
 .info th {
   white-space: nowrap;
+  color: var(--main-color);
+  background: #f8f6f1;
 }
 
-/* ===== 埋め込み（iframe）をレスポンシブにする ===== */
-/* ★⑧ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
+/* ===== 地図・動画のサイズ調整 ===== */
+
 .map iframe,
 .video iframe {
   display: block;
   width: 100%;
   height: auto;
+  border: 0;
+  border-radius: 8px;
 }
+
 .map iframe {
   aspect-ratio: 4 / 3;
 }
+
 .video iframe {
   aspect-ratio: 16 / 9;
 }
 
 .note {
   font-size: 0.85em;
-  color: #666666;
+  color: #777777;
+  margin-top: 10px;
 }
 
 /* ===== お問い合わせフォーム ===== */
+
 .contact label {
   display: block;
-  margin-top: 12px;
+  margin-top: 15px;
   font-weight: bold;
+  color: var(--main-color);
 }
+
 .contact input,
 .contact textarea {
   width: 100%;
-  padding: 8px;
+  padding: 12px;
   font-size: 1em;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
+  border: 1px solid #d5d0c5;
+  border-radius: 6px;
+  background: #fdfcf9;
 }
+
+.contact input:focus,
+.contact textarea:focus {
+  outline: none;
+  border-color: var(--sub-color);
+  box-shadow: 0 0 5px rgba(197, 164, 109, 0.4);
+}
+
+/* ===== ボタン ===== */
+
 .contact button,
 .btn {
   display: inline-block;
-  margin-top: 16px;
-  padding: 10px 32px;
+  margin-top: 18px;
+  padding: 12px 35px;
   font-size: 1em;
-  color: #ffffff;
+  color: var(--white-color);
   background: var(--main-color);
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
   text-decoration: none;
-}
-.mail {
-  margin-top: 24px;
+  transition: background 0.3s;
 }
 
-/* ===== PC（幅 800px 以上）では、表と地図を横並びに ===== */
+.contact button:hover,
+.btn:hover {
+  background: var(--sub-color);
+  color: #ffffff;
+}
+
+.mail {
+  margin-top: 25px;
+}
+
+/* ===== フッター ===== */
+
+.site-footer {
+  border-top: 4px solid var(--sub-color);
+  padding: 25px 16px;
+}
+
+/* ===== PC（幅800px以上）では表と地図を横並び ===== */
+
 @media (min-width: 800px) {
   .location {
     display: flex;
     gap: 4%;
     align-items: flex-start;
   }
+
   .info {
     width: 32%;
   }
+
   .map {
     width: 64%;
+  }
+}
+
+/* ===== スマートフォン対応 ===== */
+
+@media (max-width: 799px) {
+  .site-header {
+    padding: 75px 16px;
+  }
+
+  .container {
+    margin: 25px auto;
+    padding: 0 12px;
+  }
+
+  section {
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+
+  .info th,
+  .info td {
+    padding: 9px 6px;
   }
 }
